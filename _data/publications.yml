@@ -45,7 +45,7 @@
 
 - id: DAGR
   title: "When Gradient Optimization Is Not Enough: † Dispersive and Anchoring Geometric Regularizer for Multimodal Learning"
-  venue: "arXiv, 2026"
+  venue: "TMLR, 2026"
   description: "A plug-and-play geometry-aware regularization framework for multimodal learning, encouraging intra-modal dispersion and inter-modal anchoring to mitigate representation collapse and cross-modal drift."
   arxiv: "https://arxiv.org/abs/2601.21670"
   pdf:   "https://arxiv.org/pdf/2601.21670.pdf"         
