@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174b44">
+  <title>DAGR | Diversity through Bounded Agreement</title>
+  <meta name="description" content="DAGR is a lightweight geometric regularizer for multimodal learning that preserves intra-modal diversity and bounds cross-modal agreement. TMLR 2026.">
+  <link rel="canonical" href="https://sumxiaa.github.io/dagr/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DAGR — Diversity through Bounded Agreement">
+  <meta property="og:description" content="Agree enough. Preserve diversity. A training-time geometric regularizer for multimodal learning. TMLR 2026.">
+  <meta property="og:url" content="https://sumxiaa.github.io/dagr/">
+  <meta property="og:image" content="https://sumxiaa.github.io/dagr/assets/method.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="DAGR project home"><svg viewBox="0 0 36 28" aria-hidden="true"><circle cx="13" cy="14" r="10"/><circle cx="23" cy="14" r="10"/></svg>DAGR<sup>†</sup></a>
+      <nav aria-label="Page navigation"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
+      <a class="home-link" href="https://sumxiaa.github.io/">Zixuan Xia <span>/ Home</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="paper-title">
+      <div class="hero-inner">
+        <a class="venue" href="https://openreview.net/forum?id=KTyoKXSnva">Transactions on Machine Learning Research <span>2026</span></a>
+        <p class="project-name">DAGR<sup>†</sup></p>
+        <h1 id="paper-title">Diversity through<br><em>Bounded Agreement</em></h1>
+        <p class="paper-subtitle">A Controlled Geometric Regularizer in Multimodal Learning</p>
+        <div class="authors" aria-label="Authors">
+          <span><a href="https://sumxiaa.github.io/">Zixuan Xia</a><sup>1,*</sup></span>
+          <span>Hao Wang<sup>2,*</sup></span>
+          <span>Pengcheng Weng<sup>2,3,*</sup></span>
+          <span>Yanyu Qian<sup>2,4</sup></span>
+          <span>Yangxin Xu<sup>2</sup></span>
+          <span>William Dan<sup>2</sup></span>
+          <span><a href="mailto:feynmanw@xjtu.edu.cn">Fei Wang</a><sup>2,‡</sup></span>
+        </div>
+        <div class="affiliations"><span><sup>1</sup> University of Neuchâtel</span><span><sup>2</sup> AIRS Lab, Xi’an Jiaotong University</span><span><sup>3</sup> University of Bern</span><span><sup>4</sup> Nanyang Technological University</span></div>
+        <p class="author-notes">* Equal contribution &nbsp; · &nbsp; ‡ Corresponding author</p>
+        <div class="resource-links">
+          <a class="button primary" href="assets/dagr-paper.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M8 12h8M8 16h8"/></svg>Paper <span class="button-detail">PDF</span></a>
+          <a class="button" href="https://arxiv.org/abs/2601.21670">arXiv</a>
+          <a class="button" href="https://openreview.net/forum?id=KTyoKXSnva">OpenReview</a>
+          <a class="button" href="#citation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H4v7h5v-4H4M20 7h-5v7h5v-4h-5M9 14c0 3-2 4-4 4M20 14c0 3-2 4-4 4"/></svg>BibTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="content-wrap">
+      <section class="overview section" id="overview" aria-labelledby="overview-title">
+        <div class="section-intro"><p class="eyebrow">The central idea</p><h2 id="overview-title">Agree enough.<br><span class="green">Preserve diversity.</span></h2><p class="intro-text">Multimodal representations should share information while retaining room to differ.</p></div>
+        <div class="overview-copy"><h3>Abstract</h3><p>Multimodal fusion is often treated as an optimization-balancing problem, yet balancing losses or gradients does not directly control representation geometry. We introduce <strong>DAGR<sup>†</sup></strong>, a lightweight training-time regularizer that enforces <strong>bounded cross-modal agreement</strong>: paired normalized representations are penalized only when their distance exceeds a tolerance τ, while a modality-wise uniformity term prevents representation concentration.</p><p>Without architectural changes or inference-time overhead, DAGR consistently improves multimodal performance across audio-visual, image-text, and RF-based benchmarks. Controlled studies further show that moderate tolerance outperforms both exact alignment and overly weak coupling, highlighting the benefit of explicitly regulating representation geometry.</p></div>
+      </section>
+
+      <div class="research-strip" aria-label="Research scope"><div><strong>7</strong><span>benchmark datasets</span></div><div><strong>3</strong><span>task families</span></div><div><strong>0</strong><span>extra inference cost</span></div><p>Classification · Clustering · Retrieval</p></div>
+
+      <section class="section method" id="method" aria-labelledby="method-title">
+        <div class="section-heading"><div><p class="eyebrow">Method</p><h2 id="method-title">Geometry, with room to differ.</h2></div><p>Two complementary terms.<br>One training-time regularizer.</p></div>
+        <figure class="paper-figure method-figure"><a href="assets/method.webp" class="zoomable" data-caption="DAGR framework: modality-wise diversity and bounded agreement regularize normalized intermediate representations alongside the task objective." aria-label="Enlarge the DAGR framework diagram"><img src="assets/method.webp" width="3120" height="1048" alt="DAGR training framework: input modalities pass through encoders and a fusion head; the regularizer adds intra-modal dispersion and bounded cross-modal agreement to the task loss." fetchpriority="high"></a><figcaption>DAGR regularizes normalized intermediate embeddings alongside the task objective. The architecture and inference procedure stay the same. <span>Click any figure to enlarge.</span></figcaption></figure>
+        <div class="method-points"><article><span class="mini-icon sphere" aria-hidden="true">○</span><h3>Normalize</h3><p>Map intermediate embeddings to the unit hypersphere for regularization. Paired distances lie between 0 and 2.</p></article><article><span class="mini-icon diversity" aria-hidden="true">∴</span><h3>Encourage diversity</h3><p>A modality-wise RBF uniformity loss discourages local concentration, spreading representations within each modality.</p></article><article><span class="mini-icon agreement" aria-hidden="true">≈</span><h3>Bound agreement</h3><p>Penalize paired cross-modal distance only beyond τ. Inside the tolerance region, the agreement gradient is zero.</p></article></div>
+        <div class="objective" aria-label="Training objective"><span class="objective-label">Training objective</span><div class="equation">ℒ = ℒ<sub>task</sub> + <span class="gold">λ<sub>d</sub> ℒ<sub>d</sub></span> + <span class="green">λ<sub>a</sub> ℒ<sub>a</sub></span></div></div>
+
+        <div class="explorer" id="agreement-explorer">
+          <div class="explorer-copy"><p class="eyebrow">Explore bounded agreement</p><h3>A tolerance.<br>Not a target.</h3><p>The radius τ defines a distance budget. Move the sliders to see when cross-modal attraction switches off.</p><div class="pair-equation">ℓ<sub>a</sub>(d) = max(d − τ, 0)<sup>2</sup></div>
+            <label class="slider-label" for="tau">Agreement radius <span>τ = <output id="tau-value" for="tau">0.75</output></span></label><input type="range" id="tau" min="0" max="2" value="0.75" step="0.05">
+            <label class="slider-label" for="distance">Paired distance <span>d = <output id="distance-value" for="distance">1.20</output></span></label><input type="range" id="distance" min="0" max="2" value="1.2" step="0.05">
+            <p class="explorer-note">Illustration of the pairwise objective; not an experimental result.</p>
+          </div>
+          <div class="explorer-plot"><svg id="loss-chart" viewBox="0 0 520 330" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Exact alignment and bounded agreement loss</title><desc id="chart-desc">The dashed curve is squared-distance alignment. The green curve is zero until the paired distance exceeds the selected agreement radius.</desc><rect id="inactive-zone" x="52" y="24" width="158" height="250" fill="#e4f1e8"/><g class="grid"><path d="M52 24H478M52 86.5H478M52 149H478M52 211.5H478M52 274H478"/></g><path class="axis" d="M52 24V274H478"/><g class="tick-labels"><text x="36" y="279">0</text><text x="36" y="216">1</text><text x="36" y="154">2</text><text x="36" y="91">3</text><text x="36" y="29">4</text><text x="52" y="297" text-anchor="middle">0</text><text x="158.5" y="297" text-anchor="middle">0.5</text><text x="265" y="297" text-anchor="middle">1.0</text><text x="371.5" y="297" text-anchor="middle">1.5</text><text x="478" y="297" text-anchor="middle">2.0</text><text x="265" y="324" text-anchor="middle">Paired distance d</text><text transform="translate(16,149) rotate(-90)" text-anchor="middle">Agreement loss</text></g><path id="exact-curve" class="exact-curve"/><path id="bounded-curve" class="bounded-curve"/><path id="tau-line" class="tau-line"/><text id="tau-chart-label" y="43" class="tau-chart-label">τ</text><path id="distance-line" class="distance-line"/><circle id="loss-point" r="6" fill="#176348" stroke="white" stroke-width="3"/></svg>
+            <div class="chart-legend"><span><i class="legend-line exact"></i>Exact alignment (τ = 0)</span><span><i class="legend-line bounded"></i>Bounded agreement</span></div>
+            <div class="loss-readout" aria-live="polite" aria-atomic="true"><div><span>Agreement loss</span><strong id="loss-value">0.2025</strong></div><div><span>Gradient ∂ℓ / ∂d</span><strong id="gradient-value">0.90</strong></div><span class="state-label" id="agreement-state">Agreement active</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section results" id="results" aria-labelledby="results-title">
+        <div class="section-heading"><div><p class="eyebrow">Experiments</p><h2 id="results-title">One principle. Multiple modalities.</h2></div><p>Audio, vision, language,<br>and radio-frequency sensing.</p></div>
+        <div class="result-highlights"><div><span class="metric-dataset">CREMA-D</span><strong>+1.75<span>pp</span></strong><p>Multimodal accuracy · DGL</p></div><div><span class="metric-dataset">CUBICC</span><strong>+3.5<span>pp</span></strong><p>Joint clustering ACC · DCMEM</p></div><div><span class="metric-dataset">COCO</span><strong>+3.0<span>pp</span></strong><p>Text-to-image R@1 · CLIP</p></div></div>
+        <div class="table-heading"><h3>Benchmark results</h3><div class="result-filters" role="group" aria-label="Filter benchmark results"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="classification" aria-pressed="false">Classification</button><button type="button" data-filter="clustering" aria-pressed="false">Clustering</button><button type="button" data-filter="retrieval" aria-pressed="false">Retrieval</button></div></div>
+        <div class="table-scroll" role="region" aria-label="Benchmark results table" tabindex="0"><table class="results-table"><caption class="sr-only">Selected main results from the paper. Higher is better for every metric; gains are percentage points.</caption><thead><tr><th scope="col">Benchmark</th><th scope="col">Metric</th><th scope="col">Base method</th><th scope="col">Baseline</th><th scope="col">+ DAGR</th><th scope="col">Gain (pp)</th></tr></thead><tbody>
+          <tr data-task="classification"><th scope="row">CREMA-D</th><td>Multimodal accuracy</td><td>DGL</td><td>77.65</td><td class="dagr-score">79.40</td><td class="gain">+1.75</td></tr>
+          <tr data-task="classification"><th scope="row">Kinetics-Sounds</th><td>Multimodal accuracy</td><td>DGL</td><td>75.44</td><td class="dagr-score">77.15</td><td class="gain">+1.71</td></tr>
+          <tr data-task="classification"><th scope="row">URFunny</th><td>Multimodal F1</td><td>DGL</td><td>68.27</td><td class="dagr-score">69.11</td><td class="gain">+0.84</td></tr>
+          <tr data-task="clustering"><th scope="row">CUBICC</th><td>Joint clustering ACC</td><td>DCMEM</td><td>86.7</td><td class="dagr-score">90.2</td><td class="gain">+3.5</td></tr>
+          <tr data-task="retrieval"><th scope="row">Flickr30K</th><td>Image-to-text R@1</td><td>CLIP</td><td>86.2</td><td class="dagr-score">87.2</td><td class="gain">+1.0</td></tr>
+          <tr data-task="retrieval"><th scope="row">Flickr30K</th><td>Text-to-image R@1</td><td>CLIP</td><td>72.9</td><td class="dagr-score">75.1</td><td class="gain">+2.2</td></tr>
+          <tr data-task="retrieval"><th scope="row">COCO</th><td>Image-to-text R@1</td><td>CLIP</td><td>79.9</td><td class="dagr-score">81.9</td><td class="gain">+2.0</td></tr>
+          <tr data-task="retrieval"><th scope="row">COCO</th><td>Text-to-image R@1</td><td>CLIP</td><td>65.0</td><td class="dagr-score">68.0</td><td class="gain">+3.0</td></tr>
+          <tr data-task="classification"><th scope="row">XRF55</th><td>Average accuracy¹</td><td>X-Fi</td><td>74.26</td><td class="dagr-score">75.57</td><td class="gain">+1.31</td></tr>
+          <tr data-task="classification"><th scope="row">XRF55</th><td>Average accuracy¹</td><td>COMPASS</td><td>79.55</td><td class="dagr-score">83.44</td><td class="gain">+3.89</td></tr>
+        </tbody></table></div>
+        <p class="table-note" id="results-status" aria-live="polite">Showing all 10 comparisons.</p><p class="table-note">Scores are percentages. Gains are absolute percentage points (pp). ¹ XRF55 averages over seven modality configurations. See the <a href="assets/dagr-paper.pdf">paper</a> for full protocols and uncertainty estimates.</p>
+
+        <div class="controlled-study"><div><p class="eyebrow">Why bound the agreement?</p><h3>Reduce excessive<br>alignment pressure.</h3><p>In a matched CREMA-D study, bounded agreement improves accuracy over exact alignment at all three tested alignment weights.</p><p class="table-note">Identical dispersion and training settings; mean ± standard deviation over five paired seeds. Bounded radius τ = 0.5.</p></div><div class="table-scroll" role="region" aria-label="Controlled comparison table" tabindex="0"><table><caption class="sr-only">CREMA-D controlled comparison of exact and bounded agreement, multimodal accuracy in percent.</caption><thead><tr><th scope="col">λ<sub>a</sub></th><th scope="col">Exact (τ = 0)</th><th scope="col">Bounded</th><th scope="col">Gain (pp)</th></tr></thead><tbody><tr><th scope="row">0.5</th><td>76.99 ± 1.36</td><td class="dagr-score">77.70 ± 1.24</td><td class="gain">+0.71</td></tr><tr><th scope="row">2</th><td>74.86 ± 0.48</td><td class="dagr-score">77.59 ± 0.59</td><td class="gain">+2.73</td></tr><tr><th scope="row">8</th><td>73.75 ± 1.52</td><td class="dagr-score">75.74 ± 0.75</td><td class="gain">+1.99</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="section evidence" id="analysis" aria-labelledby="analysis-title">
+        <div class="section-heading"><div><p class="eyebrow">A closer look</p><h2 id="analysis-title">What changes in representation space?</h2></div></div>
+        <figure class="paper-figure geometry-figure"><a class="zoomable" href="assets/geometry.webp" data-caption="Qualitative t-SNE visualization on CREMA-D: DGL (left), DGL + DAGR (right). Colors denote emotion classes." aria-label="Enlarge the CREMA-D representation visualization"><img src="assets/geometry.webp" width="2048" height="910" alt="Side-by-side t-SNE plots on CREMA-D comparing DGL with DGL plus DAGR; the latter exhibits more coherent emotion class structure." loading="lazy"></a><figcaption><strong>More coherent class structure.</strong> A qualitative t-SNE comparison on CREMA-D, with colors denoting emotion classes. This complements the paper’s quantitative geometry diagnostics.</figcaption></figure>
+        <div class="evidence-grid"><article><h3>Training-time modality imbalance</h3><p>When audio or visual inputs are less available during training, DAGR generally improves multimodal performance. Benefits under extreme scarcity are mixed.</p><figure class="paper-figure"><a href="assets/imbalance.webp" class="zoomable" data-caption="CREMA-D under training-time audio or visual masking. Solid lines: DGL + DAGR. Dashed lines: DGL. Error bars show standard deviations over three seeds." aria-label="Enlarge modality imbalance results"><img src="assets/imbalance.webp" width="1952" height="832" alt="CREMA-D accuracy versus audio and visual availability, comparing DGL and DGL plus DAGR." loading="lazy"></a><figcaption>CREMA-D · audio and visual masking · three seeds</figcaption></figure></article><article><h3>Noisy image–text correspondence</h3><p>The full regularizer improves CLIP retrieval under corrupted training pairs. These gains should not be attributed to the agreement radius alone.</p><figure class="paper-figure"><a href="assets/retrieval-noise.webp" class="zoomable" data-caption="Image-to-text and text-to-image R@1 on Flickr30K and COCO under 0–60% training correspondence noise, evaluated on clean test data." aria-label="Enlarge noisy correspondence results"><img src="assets/retrieval-noise.webp" width="2246" height="1080" alt="Retrieval recall at one decreases more slowly for CLIP plus DAGR than CLIP as training correspondence noise increases." loading="lazy"></a><figcaption>Flickr30K & COCO · corrupted training pairs · clean test data</figcaption></figure></article></div>
+        <p class="scope-note"><strong>Scope.</strong> The study focuses on medium-scale discriminative tasks. Large-scale multimodal foundation models and generative tasks remain directions for future work.</p>
+      </section>
+
+      <section class="section citation-section" id="citation" aria-labelledby="citation-title"><div class="section-heading"><div><p class="eyebrow">Build on this work</p><h2 id="citation-title">Citation</h2></div><a href="assets/dagr.bib" class="text-link" download>Download .bib</a></div><p>If you find DAGR useful in your research, please cite our paper.</p><div class="code-block"><div class="code-header"><span>BibTeX</span><button type="button" id="copy-citation">Copy citation</button><span id="copy-status" class="sr-only" role="status"></span></div><pre><code id="bibtex">@article{xia2026dagr,
+  title   = {Diversity through Bounded Agreement: A Controlled
+             Geometric Regularizer in Multimodal Learning},
+  author  = {Xia, Zixuan and Wang, Hao and Weng, Pengcheng and
+             Qian, Yanyu and Xu, Yangxin and Dan, William and Wang, Fei},
+  journal = {Transactions on Machine Learning Research},
+  year    = {2026},
+  url     = {https://openreview.net/forum?id=KTyoKXSnva}
+}</code></pre></div></section>
+    </div>
+  </main>
+  <footer class="site-footer"><div><a class="brand" href="#top">DAGR<sup>†</sup></a><p>Diversity–Agreement Geometric Regularization</p></div><div><a href="https://sumxiaa.github.io/">Zixuan Xia’s homepage</a><p>Project page inspired by <a href="https://araachie.github.io/koala/">KOALA</a>.</p></div></footer>
+  <dialog id="figure-dialog" aria-label="Enlarged research figure"><div class="dialog-toolbar"><span>Research figure</span><button type="button" id="close-figure" aria-label="Close enlarged figure">Close <span aria-hidden="true">×</span></button></div><img id="enlarged-figure" alt=""><p id="enlarged-caption"></p></dialog>
+</body>
+</html>
