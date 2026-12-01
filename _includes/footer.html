@@ -2,6 +2,7 @@
   <div class="container is-max-desktop">
     <div class="footer-links">
       <a href="mailto:{{ site.email }}">Email</a>
+      {% if site.email_alternate %}<a href="mailto:{{ site.email_alternate }}">Alternative email</a>{% endif %}
       <a href="https://scholar.google.com/citations?user={{ site.google_scholar }}">Scholar</a>
       <a href="https://github.com/{{ site.github_username }}">GitHub</a>
       {% if site.twitter_username %}<a href="https://x.com/{{ site.twitter_username }}">X / Twitter</a>{% endif %}

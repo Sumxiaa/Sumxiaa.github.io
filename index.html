@@ -41,6 +41,7 @@ layout: null
           <img class="portrait" src="{{ '/images/portrait.jpg' | relative_url }}" alt="Portrait of {{ site.title }}" fetchpriority="high">
           <div class="profile-facts">
             <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            {% if site.email_alternate %}<a href="mailto:{{ site.email_alternate }}">{{ site.email_alternate }}</a>{% endif %}
             {% if site.twitter_username %}<a href="https://x.com/{{ site.twitter_username }}">X / Twitter · @{{ site.twitter_username }}</a>{% endif %}
           </div>
         </aside>

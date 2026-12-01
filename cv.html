@@ -19,7 +19,13 @@ title: CV
   </header>
   <main id="main" class="container is-max-desktop cv-main">
     <div class="cv-heading">
-      <div><p class="eyebrow">Curriculum Vitae</p><h1 class="hero-title">{{ site.title }}</h1><p>{{ site.position }} · {{ site.institution }}</p><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+      <div>
+        <p class="eyebrow">Curriculum Vitae</p>
+        <h1 class="hero-title">{{ site.title }}</h1>
+        <p>{{ site.position }} · {{ site.institution }}</p>
+        <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        {% if site.email_alternate %}<p><a href="mailto:{{ site.email_alternate }}">{{ site.email_alternate }}</a></p>{% endif %}
+      </div>
       <button type="button" class="button primary-action" id="print-cv" hidden>Print / Save PDF</button>
     </div>
     <section id="education" class="cv-section" aria-labelledby="cv-education-title">
