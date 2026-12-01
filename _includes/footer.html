@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="container is-max-desktop">
+    <div class="footer-links">
+      <a href="mailto:{{ site.email }}">Email</a>
+      <a href="https://scholar.google.com/citations?user={{ site.google_scholar }}">Scholar</a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+      {% if site.twitter_username %}<a href="https://x.com/{{ site.twitter_username }}">X / Twitter</a>{% endif %}
+    </div>
+    <p>Last updated: {{ site.last_updated }}.</p>
+    <p class="template-credit">Design adapted from <a href="https://github.com/Araachie/Araachie.github.io">Aram Davtyan’s website</a>, originally based on <a href="https://github.com/keunhong/keunhong.github.io">Keunhong Park’s template</a>.</p>
+  </div>
+</footer>

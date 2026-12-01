@@ -1,177 +1,52 @@
 ---
 layout: null
+title: CV
 ---
 <!DOCTYPE html>
-<html lang="en-US">
-
+<html lang="en">
 <head>
-  <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
-
-  <meta content="width=device-width, initial-scale=1" name="viewport">
-  <title>{{ site.title }}</title>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', '{{ site.google_analytics }}');
-  </script>
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-  <link href="./css/fontawesome.all.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet">
-  <link href="./css/bulma.min.css" rel="stylesheet">
-  <link href="./css/cv.css" rel="stylesheet">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-  <script defer src="./js/fontawesome.all.min.js"></script>
+  {% include head.html %}
+  <link href="{{ '/css/cv.css' | relative_url }}" rel="stylesheet">
+  <script src="{{ '/js/cv.js' | relative_url }}" defer></script>
 </head>
-
-<body>
-
-  <section>
-    <div class="container is-max-desktop">
-      <div class="columns is-vcentered">
-        <div class="column">
-          <h1 class="title is-2">{{ site.name }}</h1>
-          <h1 class="subtitle is-5">{{ site.position }}</h1>
-        </div>
-        <div class="column is-narrow portrait-column">
-          <img class="portrait-image" src="./images/portrait.jpg" alt="A portrait of Keunhong Park" />
-        </div>
-        <div class="column has-text-right">
-          <p>
-            <a href="{{ site.url }}">
-              <i class="fas fa-home"></i>
-              {% assign url_parts = site.url | split: "//" %}
-              {{ url_parts[1] }}
-            </a>
-          </p>
-          <p>
-            <a href="https://github.com/{{ site.github_username }}">
-              <i class="fab fa-github"></i>
-              {{ site.github_username }}
-            </a>
-          </p>
-          <p>
-            <a href="https://twitter.com/{{ site.twitter_username }}">
-              <i class="fab fa-twitter"></i>
-              {{ site.twitter_username }}
-            </a>
-          </p>
-          <p>
-            <a href="mailto:{{ site.email }}">
-              <i class="fas fa-envelope"></i>
-              {{ site.email }}
-            </a>
-          </p>
-        </div>
-      </div>
-
-      <div class="content">
-        <h2>Education</h2>
-        {% for school in site.data.education %}
-        <div class="columns">
-          <div class="column is-four-fifths">
-            <b>{{ school.name }}</b><br />
-            {{ school.description }}
-          </div>
-          <div class="column is-one-fifths has-text-right">
-            {{ school.dates }}
-          </div>
-        </div>
-        {% endfor %}
-
-        <h2>Projects</h2>
-        
-        {% for project in site.data.projects %}
-        <div class="columns">
-          <div class="column is-four-fifths">
-            <b>{{ project.title }}</b><br />
-            {{ project.description }}
-            {% if project.link %}
-            <br /><a href="{{ project.link }}" target="_blank">[Project Link]</a>
-            {% endif %}
-          </div>
-          <div class="column is-one-fifths has-text-right">
-            {{ project.year }}
-          </div>
-        </div>
-        {% endfor %}
-
-
-        <h2>Publications</h2>
-
-        {% for publication in site.data.publications %}
-        <div class="columns">
-          <div class="column is-four-fifths">
-            <a href="{{ publication.project_page }}"><b>{{ publication.title }}</b></a>
-            <div class="publication-authors">
-              {% for author_id in publication.authors %}
-              {% if site.data.authors[author_id] %}
-                {% assign author = site.data.authors[author_id] %}
-                <span class="author-block {% if author.is_me %}author-me{% endif %}">
-                  {% if author.is_me %}
-                  {{ author.first_name | slice : 0 }} {{author.middle_name}} {{ author.last_name }}{% if forloop.last == false %},{%
-                  endif %}
-                  {% else %}
-                  <a href="{{ author.website }}">{{ author.first_name | slice : 0 }} {{ author.middle_name }} {{ author.last_name
-                    }}</a>{% if forloop.last == false %},{% endif %}
-                  {% endif %}
-                </span>
-              {% else %}
-                {% assign author = author_id %}
-                {% assign name_parts = author | split: " " %}
-                <span class="author-block">
-                  {{ name_parts[0] | slice : 0 }} {{ name_parts[-1] }}{% if forloop.last == false %},{%
-                    endif %}
-                </span>
-              {% endif %}
-              {% endfor %}
-            </div>
-            {{ publication.description }}
-          </div>
-          <div class="column is-one-fifths has-text-right">
-            {{ publication.venue }}
-          </div>
-        </div>
-        {% endfor %}
-      </div>
+<body class="cv-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container is-max-desktop site-nav" aria-label="CV navigation">
+      <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <div class="nav-links"><a href="{{ '/' | relative_url }}">Home</a><a href="#education">Education</a><a href="#publications">Publications</a><a href="#projects">Projects</a></div>
+    </nav>
+  </header>
+  <main id="main" class="container is-max-desktop cv-main">
+    <div class="cv-heading">
+      <div><p class="eyebrow">Curriculum Vitae</p><h1 class="hero-title">{{ site.title }}</h1><p>{{ site.position }} · {{ site.institution }}</p><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+      <button type="button" class="button primary-action" id="print-cv" hidden>Print / Save PDF</button>
     </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="content footer-links has-text-centered">
-        <a href="mailto:{{ site.email }}">
-          <i class="fas fa-envelope"></i>
-        </a>
-        <a class="external-link" href="https://github.com/{{ site.github_username }}">
-          <i class="fab fa-github"></i>
-        </a>
-        <a class="external-link" href="https://scholar.google.com/citations?user={{ site.google_scholar }}">
-          <i class="ai ai-google-scholar"></i>
-        </a>
-      </div>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              The template for this page was borrowed from <a href="https://github.com/keunhong/keunhong.github.io">this website</a>.
-              <br>Last updated: {{ site.last_updated }}.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
-
+    <section id="education" class="cv-section" aria-labelledby="cv-education-title">
+      <h2 id="cv-education-title">Education</h2>
+      {% for school in site.data.education %}
+      <article class="cv-entry"><div class="cv-entry-heading"><h3>{{ school.name }}</h3><span>{{ school.dates }}</span></div><p>{{ school.description }}</p></article>
+      {% endfor %}
+    </section>
+    <section id="publications" class="cv-section" aria-labelledby="cv-publications-title">
+      <h2 id="cv-publications-title">Publications</h2>
+      {% for publication in site.data.publications %}
+      <article class="cv-entry">
+        <h3><a href="{% if publication.project_page %}{{ publication.project_page | relative_url }}{% else %}{{ publication.arxiv }}{% endif %}">{{ publication.title }}</a></h3>
+        <div class="publication-authors">{% include authors.html publication=publication %}</div>
+        <p class="cv-venue">{{ publication.venue }}{% if publication.note %} · {{ publication.note }}{% endif %}</p>
+        <p>{{ publication.description }}</p>
+        <div class="publication-links buttons">{% include publication-links.html publication=publication %}</div>
+      </article>
+      {% endfor %}
+    </section>
+    <section id="projects" class="cv-section" aria-labelledby="cv-projects-title">
+      <h2 id="cv-projects-title">Projects</h2>
+      {% for project in site.data.projects %}
+      <article class="cv-entry"><div class="cv-entry-heading"><h3>{{ project.title }}</h3><span>{{ project.year }}</span></div>{% if project.institution %}<p class="cv-institution">{{ project.institution }}</p>{% endif %}<p>{{ project.description }}</p></article>
+      {% endfor %}
+    </section>
+  </main>
+  {% include footer.html %}
 </body>
-
 </html>

@@ -1,38 +1,32 @@
 ---
 ---
-
-@import "base";
-
-body {
-  margin-top: 1em;
-  font-family: "Noto Sans", sans-serif;
+.cv-main { padding: 3rem 1.5rem; }
+.cv-heading { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-bottom: 2rem; }
+.cv-heading .hero-title { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: .7rem; }
+.cv-section { border-top: 1px solid var(--line); padding-top: 1.8rem; margin-top: 1rem; }
+.cv-section h2 { font-family: "Merriweather", Georgia, serif; font-size: 1.6rem; margin-bottom: 1.4rem; }
+.cv-entry { margin-bottom: 1.7rem; }
+.cv-entry h3 { font-size: 1.05rem; font-weight: 700; }
+.cv-entry h3 a { color: var(--ink); }
+.cv-entry p { margin: .4rem 0; }
+.cv-entry-heading { display: flex; justify-content: space-between; gap: 1.5rem; }
+.cv-entry-heading > span { flex-shrink: 0; color: var(--muted); font-size: .9rem; }
+.cv-institution, .cv-venue { color: var(--accent-dark); }
+.cv-entry .publication-links { padding-top: .4rem; }
+[hidden] { display: none !important; }
+@media (max-width: 650px) {
+  .cv-heading, .cv-entry-heading { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .cv-main { padding: 2rem 1rem; }
 }
-
-.portrait-column {
-    padding: 0;
-}
-
-.portrait-image {
-    border-radius: 50%;
-    max-width: 7em;
-}
-
-.author-me {
-    font-weight: 600;
-}
-
-h2 {
-    margin-top: 0.5em !important;
-    margin-bottom: 0.3em !important;
-}
-
-.columns {
-    margin-bottom: 0 !important;
-}
-
 @media print {
-    html, body {
-        height: auto;
-        font-size: 9pt; /* changing to 10pt has no impact */
-    }
+  @page { margin: 16mm; }
+  html, body { font-size: 10pt; background: white; color: black; }
+  .site-header, .site-footer, #print-cv, .skip-link, .publication-links { display: none !important; }
+  .cv-main { padding: 0; max-width: none !important; }
+  .cv-heading { padding-bottom: .6rem; }
+  .cv-section { padding-top: .8rem; }
+  .cv-section h2 { font-size: 15pt; margin-bottom: .8rem; break-after: avoid; }
+  .cv-entry { break-inside: avoid; margin-bottom: 1rem; }
+  .cv-entry h3 { font-size: 11pt; }
+  a, .cv-entry h3 a { color: black; text-decoration: none; }
 }

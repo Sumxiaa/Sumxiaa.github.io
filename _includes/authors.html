@@ -1,0 +1,9 @@
+{% for author_id in include.publication.authors %}
+  {% assign author = site.data.authors[author_id] %}
+  {% if author %}
+    <span class="author-block{% if author.is_me %} author-me{% endif %}">{% if author.website and author.is_me != true %}<a href="{{ author.website }}">{% endif %}{{ author.first_name }}{% if author.middle_name %} {{ author.middle_name }}{% endif %} {{ author.last_name }}{% if author.website and author.is_me != true %}</a>{% endif %}{% unless forloop.last %},{% endunless %}</span>
+  {% else %}
+    {% assign plain_name = author_id | remove: '*' | strip %}
+    <span class="author-block{% if plain_name == site.title %} author-me{% endif %}">{{ author_id }}{% unless forloop.last %},{% endunless %}</span>
+  {% endif %}
+{% endfor %}

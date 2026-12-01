@@ -1,9 +1,11 @@
 title: Zixuan Xia
 name: Zixuan (sounds like “Six-one”) Xia
+pronunciation: 'Zixuan sounds like “Six-one”.'
 position: PhD Student
+institution: University of Neuchâtel
 email: xxiazixuan824@gmail.com
 
-description: >-
+description: |-
   I am a PhD student in Computer Science at the [University of Neuchâtel](https://www.unine.ch/), supervised by Prof. Lydia Y. Chen.
 
   I received my Master’s degree in Computer Science from the [University of Bern](https://www.unibe.ch/) in September 2026, and my Bachelor’s degree in Software Engineering from [Xi’an Jiaotong University](https://en.xjtu.edu.cn/) in China.
@@ -15,14 +17,15 @@ url: "https://sumxiaa.github.io"
 
 twitter_username: Sumxiaa
 github_username: Sumxiaa
-google_scholar: jvJz7XQAAAAJ&hl
-last_updated: October 1, 2026
+google_scholar: jvJz7XQAAAAJ
+last_updated: December 1, 2026
 
-# ✅ 使用官方推荐方式设置主题
-remote_theme: jekyll/minima
-
-plugins:
-  - jekyll-feed
+# Pages use their own layouts; no remote theme or blog feed is needed.
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - new.jpg
 
 sass:
   style: compact

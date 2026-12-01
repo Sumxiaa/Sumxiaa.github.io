@@ -2,209 +2,95 @@
 layout: null
 ---
 <!DOCTYPE html>
-<html lang="en-US">
-
+<html lang="en">
 <head>
-  <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
-
-  <meta content="width=device-width, initial-scale=1" name="viewport">
-  <title>{{ site.name }}</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="{{ '/css/fontawesome.all.min.css' | relative_url }}" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet">
-  <link href="{{ '/css/bulma.min.css' | relative_url }}" rel="stylesheet">
-  <link href="{{ '/css/index.css' | relative_url }}" rel="stylesheet">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-  <script defer src="{{ '/js/fontawesome.all.min.js' | relative_url }}"></script>
-  <script src="{{ '/js/index.js' | relative_url }}"></script>
+  {% include head.html %}
 </head>
-
 <body>
-
-  <section class="hero">
-    <div class="hero-body container is-max-desktop">
-      <div class="columns is-vcentered">
-
-        <div class="column is-4">
-          <div class="portrait">
-            <img src="{{ '/images/portrait.jpg' | relative_url }}" />
-          </div>
-        </div>
-
-        <div class="column">
-          <h1 class="title">
-            <b>{{ site.name }}</b>
-          </h1>
-          <div class="content has-text-justified">
-            {{ site.description | markdownify }}
-            <div class="buttons">
-              <a class="external-link button is-light" href="cv.html">
-                <span class="icon"><i class="fas fa-file"></i></span>
-                <span>CV</span>
-              </a>
-
-              <a class="external-link button is-light"
-                href="https://scholar.google.com/citations?user={{ site.google_scholar }}">
-                <span class="icon"><i class="ai ai-google-scholar"></i></span>
-                <span>Scholar</span>
-              </a>
-
-              <a class="external-link button is-light" href="https://github.com/{{ site.github_username }}">
-                <span class="icon"><i class="fab fa-github"></i></span>
-                <span>Github</span>
-              </a>
-
-              <a class="external-link button is-light" href="https://twitter.com/{{ site.twitter_username }}">
-                <span class="icon"><i class="fab fa-twitter"></i></span>
-                <span>Twitter</span>
-              </a>
-            </div>
-
-          </div>
-        </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container is-max-desktop site-nav" aria-label="Main navigation">
+      <a class="brand" href="#main">{{ site.title }}</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        {% if site.data.news.size > 0 %}<a href="#news">News</a>{% endif %}
+        <a href="#publications">Publications</a>
+        <a href="#education">Education</a>
+        <a href="{{ '/cv.html' | relative_url }}">CV</a>
       </div>
-    </div>
-  </section>
-
-  <!-- News. -->
-  <div class="hr">
-    <div class="container">
-      <hr>
-    </div>
-  </div>
-
-  <section class="section">
-    <div class="container is-max-desktop">
-
-      <!--<h2 class="title is-3">News</h2>
-      <div class="content">
-        <ul>
-          {% for news in site.data.news %}
-          <li>
-            <b>{{ news.date }}</b>: {{ news.description | markdownify | remove: '<p>' | remove: '</p>' }}
-          </li>
+    </nav>
+  </header>
+  <main id="main">
+    <section id="about" class="hero-section" aria-labelledby="profile-title">
+      <div class="container is-max-desktop hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">{{ site.position }} · {{ site.institution }}</p>
+          <h1 id="profile-title" class="hero-title">{{ site.title }}</h1>
+          <p class="pronunciation">{{ site.pronunciation }}</p>
+          <div class="hero-description">{{ site.description | markdownify }}</div>
+          <div class="hero-actions">
+            <a class="button primary-action" href="{{ '/cv.html' | relative_url }}">View CV</a>
+            <a class="button secondary-action" href="https://scholar.google.com/citations?user={{ site.google_scholar }}">Google Scholar</a>
+            <a class="button secondary-action" href="https://github.com/{{ site.github_username }}">GitHub</a>
+            <a class="button secondary-action" href="mailto:{{ site.email }}">Email</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Portrait and contact">
+          <img class="portrait" src="{{ '/images/portrait.jpg' | relative_url }}" alt="Portrait of {{ site.title }}" fetchpriority="high">
+          <div class="profile-facts">
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            {% if site.twitter_username %}<a href="https://x.com/{{ site.twitter_username }}">X / Twitter · @{{ site.twitter_username }}</a>{% endif %}
+          </div>
+        </aside>
+      </div>
+    </section>
+    {% if site.data.news.size > 0 %}
+    <section id="news" class="section-block soft-band" aria-labelledby="news-title">
+      <div class="container is-max-desktop">
+        <div class="section-heading"><h2 id="news-title">Recent Updates</h2></div>
+        <div class="news-list">
+          {% for news in site.data.news limit:6 %}
+          <article class="news-item"><span>{{ news.date }}</span><div>{{ news.description | markdownify }}</div></article>
           {% endfor %}
-        </ul>
-      </div>-->
-
-      <h2 class="title is-3">Publications</h2>
-
-      {% for publication in site.data.publications %}
-      <div class="publication-block columns">
-
-        <div class="column is-2">
-          <div class="publication-image {% if publication.image_mouseover %}publication-mousecell{% endif %}">
-            {% if publication.image_mouseover contains "mp4" %}
-            <video autoplay preload playsinline class="" height="100%" loop muted width="100%">
-              <source src="./images/{{ publication.image_mouseover }}" type="video/mp4">
-              Your browser does not support the video tag.
-            </video>
-            {% endif %}
-            <img alt="{{ publication.title }}" src="./images/{{ publication.image }}" />
-          </div>
         </div>
-
-        <div class="column">
-          <div class="content">
-            {% if publication.project_page %}
-              <h3 class="publication-title"><a href="{{ publication.project_page }}">{{ publication.title }}</a></h3>
-            {% else %}
-            <h3 class="publication-title">{{ publication.title }}</h3>
-            {% endif %}
-            <div class="publication-authors">
-              {% for author_id in publication.authors %}
-              {% if site.data.authors[author_id] %}
-                {% assign author = site.data.authors[author_id] %}
-                <span class="author-block {% if author.is_me %}author-me{% endif %}">
-                  {% if author.is_me %}
-                  {{ author.first_name }} {{author.middle_name}} {{ author.last_name }}{% if forloop.last == false %},{%
-                  endif %}
-                  {% else %}
-                  <a href="{{ author.website }}">{{ author.first_name }} {{ author.middle_name }} {{ author.last_name
-                    }}</a>{% if forloop.last == false %},{% endif %}
-                  {% endif %}
-                </span>
-              {% else %}
-                {% assign author = author_id %}
-                <span class="author-block">
-                  {{ author }}{% if forloop.last == false %},{%endif %}
-                </span>
-              {% endif %}
-              {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+    <section id="publications" class="section-block" aria-labelledby="publications-title">
+      <div class="container is-max-desktop">
+        <div class="split-heading"><h2 id="publications-title">Publications</h2></div>
+        {% for publication in site.data.publications %}
+        <article class="publication-block" id="{{ publication.id | slugify }}">
+          <div class="publication-media">
+            <div class="publication-image">
+              <img alt="Overview of {{ publication.title | escape }}" src="{{ '/images/' | append: publication.image | relative_url }}" loading="lazy" decoding="async">
             </div>
-            <div class="publication-venue">
-              <span>{{ publication.venue }}</span>
-              {% for award in publication.awards %}
-                <span class="publication-venue-emph">{{ award }}<span>
-              {% endfor %}
-            </div>
+          </div>
+          <div class="publication-content">
+            <div class="publication-meta-row"><span class="publication-venue">{{ publication.venue }}</span></div>
+            <h3 class="publication-title">
+              {% if publication.project_page %}<a href="{{ publication.project_page | relative_url }}">{{ publication.title }}</a>{% else %}<a href="{{ publication.arxiv }}">{{ publication.title }}</a>{% endif %}
+            </h3>
+            <div class="publication-authors">{% include authors.html publication=publication %}</div>
+            {% if publication.note %}<p class="publication-note">{{ publication.note }}</p>{% endif %}
             <p class="publication-description">{{ publication.description }}</p>
-            <!-- Publication Links. -->
-            <div class="publication-links buttons field has-addons">
-              {% if publication.project_page %}
-              <a class="external-link button is-small is-ghost" href="{{ publication.project_page }}">
-                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                <span>Project Page</span>
-              </a>
-              {% endif %}
-              {% if publication.pdf %}
-              <a class="external-link button is-small is-ghost" href="{{ publication.pdf }}" target="_blank" rel="noopener">
-                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                <span>PDF</span>
-              </a>
-              {% endif %}
-              
-              {% if publication.arxiv %}
-              <a class="external-link button is-small is-ghost" href="{{ publication.arxiv }}" target="_blank" rel="noopener">
-                <span class="icon"><i class="ai ai-arxiv"></i></span>
-                <span>arXiv</span>
-              </a>
-              {% endif %}
-
-              {% if publication.github %}
-              <a class="external-link button is-small is-ghost" href="https://github.com/{{ publication.github }}">
-                <span class="icon"><i class="fa fab fa-github"></i></span>
-                <span>Code</span>
-              </a>
-              {% endif %}
-            </div>
-            <!--/ Publication Links. -->
+            <div class="publication-links buttons">{% include publication-links.html publication=publication %}</div>
           </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    <section id="education" class="section-block soft-band" aria-labelledby="education-title">
+      <div class="container is-max-desktop">
+        <div class="section-heading"><h2 id="education-title">Education</h2></div>
+        <div class="timeline-list education-list">
+          {% for school in site.data.education %}
+          <article class="timeline-item"><span class="timeline-date">{{ school.dates }}</span><div><h3>{{ school.name }}</h3><p>{{ school.description }}</p></div></article>
+          {% endfor %}
         </div>
       </div>
-      {% endfor %}
-    </div>
-  </section>
-
-
-  <footer class="footer">
-    <div class="container">
-      <div class="content footer-links has-text-centered">
-        <a href="mailto:{{ site.email }}">
-          <i class="fas fa-envelope"></i>
-        </a>
-        <a class="external-link" href="https://github.com/{{ site.github_username }}">
-          <i class="fab fa-github"></i>
-        </a>
-        <a class="external-link" href="https://scholar.google.com/citations?user={{ site.google_scholar }}">
-          <i class="ai ai-google-scholar"></i>
-        </a>
-      </div>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              The template for this page was borrowed from <a href="https://github.com/keunhong/keunhong.github.io">this website</a>.
-              <br>Last updated: {{ site.last_updated }}.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
-
+    </section>
+  </main>
+  {% include footer.html %}
 </body>
-
 </html>
