@@ -1,5 +1,6 @@
 <ul class="service-list">
-  {% for service in site.data.service %}
-  <li><span class="service-role">{{ service.role }}</span><strong>{{ service.venue }} {{ service.year }}</strong></li>
+  {% assign service_groups = site.data.service | group_by: 'role' %}
+  {% for group in service_groups %}
+  <li><span class="service-role">{{ group.name }}</span><strong>{% for service in group.items %}{{ service.venue }} {{ service.year }}{% unless forloop.last %}, {% endunless %}{% endfor %}</strong></li>
   {% endfor %}
 </ul>
