@@ -1,0 +1,5 @@
+<ul class="service-list">
+  {% for service in site.data.service %}
+  <li><span class="service-role">{{ service.role }}</span><strong>{{ service.venue }} {{ service.year }}</strong></li>
+  {% endfor %}
+</ul>

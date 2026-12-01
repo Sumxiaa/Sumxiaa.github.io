@@ -553,6 +553,9 @@ code {
 .education-list { gap: 1.5rem; }
 .education-list .timeline-item { grid-template-columns: 170px minmax(0, 1fr); gap: 1.5rem; }
 .timeline-date { font-size: .9rem; color: var(--accent-dark); font-weight: 600; }
+.service-list { display: grid; gap: .7rem; }
+.service-list li { display: flex; gap: 1.5rem; align-items: baseline; }
+.service-role { min-width: 110px; color: var(--muted); }
 .footer-links { flex-wrap: wrap; }
 .footer-links a { font-size: 1rem; }
 .template-credit { margin-top: .4rem; }

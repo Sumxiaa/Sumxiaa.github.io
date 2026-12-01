@@ -15,6 +15,8 @@ layout: null
         <a href="#about">About</a>
         {% if site.data.news.size > 0 %}<a href="#news">News</a>{% endif %}
         <a href="#publications">Publications</a>
+        <a href="#talks">Talks</a>
+        <a href="#service">Service</a>
         <a href="#education">Education</a>
         <a href="{{ '/cv.html' | relative_url }}">CV</a>
       </div>
@@ -78,6 +80,25 @@ layout: null
           </div>
         </article>
         {% endfor %}
+      </div>
+    </section>
+    <section id="talks" class="section-block soft-band" aria-labelledby="talks-title">
+      <div class="container is-max-desktop">
+        <div class="section-heading"><h2 id="talks-title">Talks</h2></div>
+        <div class="timeline-list">
+          {% for talk in site.data.talks %}
+          <article class="timeline-item">
+            <time datetime="{{ talk.date_iso }}">{{ talk.date }}</time>
+            <div><h3><a href="{{ talk.url }}">{{ talk.title }}</a></h3><p>{{ talk.venue }}</p></div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    <section id="service" class="section-block" aria-labelledby="service-title">
+      <div class="container is-max-desktop">
+        <div class="section-heading"><h2 id="service-title">Academic Service</h2></div>
+        {% include service.html %}
       </div>
     </section>
     <section id="education" class="section-block soft-band" aria-labelledby="education-title">
