@@ -1,14 +1,14 @@
 - name: University of Neuchâtel
   description: >-
     Ph.D. student in Computer Science.
-    <br>My research focuses on deep learning optimization and training dynamics, trustworthy generative AI, and multimodal representation learning.
+    <br>Research focus: optimization for AI safety.
     <br>Supervised by Prof. Lydia Y. Chen.
   dates: Oct 2026 – Present
 
 - name: University of Bern
   description: >-
     M.Sc. in Computer Science.
-    <br>During my Master's studies, I collaborated with the <a href="https://cvg.unibe.ch">Computer Vision Group</a>, focusing on optimization algorithms for deep learning.
+    <br>Thesis: <strong>Robust Neural Network Optimization via Kalman Filtering</strong>.
     <br>Supervised by <a href="https://cvg.unibe.ch/people/favaro">Prof. Dr. Paolo Favaro</a>.
   dates: Sep 2024 – Sep 2026
 
