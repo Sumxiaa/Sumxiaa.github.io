@@ -1,4 +1,5 @@
 {% if include.publication.project_page %}<a class="button paper-link" href="{{ include.publication.project_page | relative_url }}">Project</a>{% endif %}
+{% if include.publication.openreview %}<a class="button paper-link" href="{{ include.publication.openreview }}">OpenReview</a>{% endif %}
 {% if include.publication.pdf %}<a class="button paper-link" href="{{ include.publication.pdf | relative_url }}">PDF</a>{% endif %}
 {% if include.publication.arxiv %}<a class="button paper-link" href="{{ include.publication.arxiv }}">arXiv</a>{% endif %}
 {% if include.publication.github %}
