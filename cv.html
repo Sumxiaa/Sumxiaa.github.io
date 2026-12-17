@@ -14,7 +14,7 @@ title: CV
   <header class="site-header">
     <nav class="container is-max-desktop site-nav" aria-label="CV navigation">
       <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-      <div class="nav-links"><a href="{{ '/' | relative_url }}">Home</a><a href="#education">Education</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#service">Service</a><a href="#projects">Projects</a></div>
+      <div class="nav-links"><a href="{{ '/' | relative_url }}">Home</a><a href="#education">Education</a><a href="#awards">Awards</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#service">Service</a><a href="#projects">Projects</a></div>
     </nav>
   </header>
   <main id="main" class="container is-max-desktop cv-main">
@@ -32,6 +32,15 @@ title: CV
       <h2 id="cv-education-title">Education</h2>
       {% for school in site.data.education %}
       <article class="cv-entry"><div class="cv-entry-heading"><h3>{{ school.name }}</h3><span>{{ school.dates }}</span></div><p>{{ school.description }}</p></article>
+      {% endfor %}
+    </section>
+    <section id="awards" class="cv-section" aria-labelledby="cv-awards-title">
+      <h2 id="cv-awards-title">Awards</h2>
+      {% for award in site.data.awards %}
+      <article class="cv-entry">
+        <div class="cv-entry-heading"><h3>{{ award.title }}</h3><span><time datetime="{{ award.date_iso }}">{{ award.date }}</time></span></div>
+        <p>{{ award.institution }}</p>
+      </article>
       {% endfor %}
     </section>
     <section id="publications" class="cv-section" aria-labelledby="cv-publications-title">

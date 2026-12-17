@@ -10,13 +10,14 @@ A Jekyll / GitHub Pages website with an academic profile, publications, educatio
 - `_data/publications.yml`: papers, authors, images, and publication links.
 - `_data/authors.yml`: author names and websites.
 - `_data/education.yml`: education history.
+- `_data/awards.yml`: awards, institutions, and award dates supplied by the site owner.
 - `_data/projects.yml`: projects shown on the CV.
 - `_data/talks.yml`: academic talks with dates, venues, and official event links.
 - `_data/service.yml`: confirmed academic service, including reviewer roles.
 - `_data/news.yml`: optional updates; the homepage hides this section when empty.
 - `images/`: the existing portrait and publication figures.
 
-Keep personal information and publication status grounded in confirmed facts. The December 2026 redesign preserves the previously supplied biography, education, six publications, and projects, and uses the user-approved new portrait. Reviewer roles are supplied by the site owner; the Bern seminar entry is sourced from its linked official event page. Teaching, awards, and new social accounts have not been added.
+Keep personal information and publication status grounded in confirmed facts. The December 2026 redesign preserves the previously supplied biography, education, six publications, and projects, and uses the user-approved new portrait. Reviewer roles and awards are supplied by the site owner; the Bern seminar entry is sourced from its linked official event page. Teaching and new social accounts have not been added.
 
 ## Local preview
 
